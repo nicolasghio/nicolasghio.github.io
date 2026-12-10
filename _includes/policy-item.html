@@ -1,0 +1,12 @@
+<article class="paper">
+  <h3 class="paper__title">{{ include.post.title }}</h3>
+  {% if include.post.authors %}<p class="paper__authors">with {{ include.post.authors }}</p>{% endif %}
+  <p class="paper__links">
+    {% if include.post.link %}<a href="{{ include.post.link }}">{{ include.post.venue }}</a>{% else %}{{ include.post.venue }}{% endif %}
+    <span class="paper__date">{{ include.post.date | date: "%B %Y" }}</span>
+  </p>
+  <details class="paper__abstract">
+    <summary>Abstract</summary>
+    <blockquote>{{ include.post.content | markdownify | remove: "<p>" | remove: "</p>" }}</blockquote>
+  </details>
+</article>
