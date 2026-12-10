@@ -1,16 +1,25 @@
 ---
 layout: archive
 title: "Policy Work"
+hide_title: true
 permalink: /talks/
 author_profile: true
 ---
 
-{% if site.talkmap_link == true %}
+{% assign items = site.talks | sort: "date" | reverse %}
+{% assign reports = items | where: "type", "Policy Report" %}
+{% assign briefs = items | where: "type", "Policy Brief" %}
 
-<p style="text-decoration:underline;"><a href="/talkmap.html">See a map of all the places I've given a talk!</a></p>
+<section class="research-block">
+  <h2 class="research-block__label">Policy Report</h2>
+  <div class="research-block__body">
+    {% for post in reports %}{% include policy-item.html post=post %}{% endfor %}
+  </div>
+</section>
 
-{% endif %}
-
-{% for post in site.talks reversed %}
-  {% include archive-single-talk.html %}
-{% endfor %}
+<section class="research-block">
+  <h2 class="research-block__label">Policy Briefs</h2>
+  <div class="research-block__body">
+    {% for post in briefs %}{% include policy-item.html post=post %}{% endfor %}
+  </div>
+</section>

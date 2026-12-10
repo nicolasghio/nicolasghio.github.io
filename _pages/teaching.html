@@ -1,12 +1,28 @@
 ---
 layout: archive
 title: "Teaching"
+hide_title: true
 permalink: /teaching/
 author_profile: true
 ---
 
-{% include base_path %}
-
-{% for post in site.teaching reversed %}
-  {% include archive-single.html %}
+{% assign courses = site.teaching | sort: "date" | reverse %}
+{% assign current_term = "" %}
+{% for post in courses %}
+  {% assign month = post.date | date: "%-m" | plus: 0 %}
+  {% if month >= 7 %}{% assign term = "Fall " %}{% else %}{% assign term = "Spring " %}{% endif %}
+  {% capture term %}{{ term }}{{ post.date | date: "%Y" }}{% endcapture %}
+  {% if term != current_term %}
+    {% unless forloop.first %}</div></section>{% endunless %}
+<section class="research-block">
+  <h2 class="research-block__label">{{ term }}</h2>
+  <div class="research-block__body">
+    {% assign current_term = term %}
+  {% endif %}
+    <article class="paper">
+      <h3 class="paper__title">{{ post.title }}</h3>
+      <p class="paper__note">{{ post.type }}, {{ post.venue }}</p>
+      <div class="paper__text">{{ post.content | markdownify }}</div>
+    </article>
+  {% if forloop.last %}</div></section>{% endif %}
 {% endfor %}
