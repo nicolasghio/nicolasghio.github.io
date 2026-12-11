@@ -1,7 +1,9 @@
 ---
 title: "Public Economics - Intermediate"
 collection: teaching
-type: "Graduate Course"
+type: "Graduate course"
+role: "Instructor"
+professor: "Emeric Henry"
 permalink: /teaching/2018-fall-teaching-2
 venue: "Sciences Po Paris, School of Public Affairs"
 date: 2018-09-01

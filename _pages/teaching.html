@@ -21,8 +21,9 @@ author_profile: true
   {% endif %}
     <article class="paper">
       <h3 class="paper__title">{{ post.title }}</h3>
-      <p class="paper__note">{{ post.type }}, {{ post.venue }}</p>
-      <div class="paper__text">{{ post.content | markdownify }}</div>
+      <p class="paper__note">{{ post.type }}{% if post.role %} · {{ post.role }}{% endif %} · {{ post.venue }}</p>
+      {% if post.professor and post.professor != "" %}<p class="paper__authors">Professor: {{ post.professor }}</p>{% endif %}
+      {% assign body = post.content | strip %}{% if body != "" %}<div class="paper__text">{{ post.content | markdownify }}</div>{% endif %}
     </article>
   {% if forloop.last %}</div></section>{% endif %}
 {% endfor %}
