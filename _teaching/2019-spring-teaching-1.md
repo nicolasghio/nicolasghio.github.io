@@ -2,6 +2,8 @@
 title: "Expectations, Rationality and Macroeconomics"
 collection: teaching
 type: "Graduate course"
+role: "Teaching Assistant"
+professor: "Mirko Wiederholt"
 permalink: /teaching/2019-spring-teaching-1
 venue: "Sciences Po Paris, Graduate Division"
 date: 2019-01-01
